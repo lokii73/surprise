@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Comfort Surprise For Vignaya 💙</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.15)),
+        url('background.jpg');
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+
+      background: rgba(255, 255, 255, 0.28);
+
+      backdrop-filter: blur(16px);
+
+      border-radius: 32px;
+
+      padding: 32px;
+
+      text-align: center;
+
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+
+      position: relative;
+      z-index: 2;
+
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+
+    h1 {
+      color: #0077b6;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #444;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .doraemon-img {
+      width: 220px;
+      cursor: pointer;
+      animation: float 2.5s infinite ease-in-out;
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .doraemon-img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    .click-text {
+      margin-top: 10px;
+      color: #444;
+      font-size: 15px;
+    }
+
+    button {
+      border: none;
+      outline: none;
+
+      padding: 14px 28px;
+
+      border-radius: 40px;
+
+      background: #0077b6;
+
+      color: white;
+
+      font-size: 15px;
+      font-weight: 500;
+
+      cursor: pointer;
+
+      margin-top: 18px;
+
+      transition: 0.3s;
+
+      box-shadow: 0 10px 25px rgba(0, 119, 182, 0.3);
+    }
+
+    button:hover {
+      background: #023e8a;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .surprise-box {
+      margin-top: 30px;
+      animation: popUp 0.9s ease;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .food {
+      font-size: 82px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: #d63384;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .message-card {
+      background: rgba(255, 255, 255, 0.55);
+
+      border-radius: 24px;
+
+      padding: 22px;
+
+      margin-top: 18px;
+
+      line-height: 1.9;
+
+      color: #444;
+
+      font-size: 15px;
+
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .quote {
+      margin-top: 22px;
+      color: #c9184a;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .fall {
+      position: fixed;
+      top: -20px;
+      z-index: 1;
+      animation: fall linear forwards;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    .music-note {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      color: #0077b6;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="music-note" onclick="playMusic()">
+      🎵
+    </div>
+
+    <h1>
+      Hey Vignaya 💙
+    </h1>
+
+    <p class="subtitle">
+      Doraemon brought a tiny comfort surprise for you today ✨
+    </p>
+
+    <img src="doraemon.png" class="doraemon-img" onclick="showSurprise()">
+
+    <p class="click-text">
+      Click Doraemon 👆
+    </p>
+
+    <button onclick="showSurprise()">
+      Open Comfort Package 🎁
+    </button>
+
+    <div id="surprise" class="surprise-box hidden">
+
+      <div class="food">
+        🥞 🧇 🍫
+      </div>
+
+      <h2>
+        Get Well Soon, Vignaya 🌸
+      </h2>
+
+      <div class="message-card">
+
+        I know today feels hard…  
+        so Doraemon brought a tiny comfort surprise for you 💙
+
+        <br><br>
+
+        Here’s your favourite:
+
+        <br><br>
+
+        ✨ Dark Chocolate Waffles  
+        <br>
+        ✨ Butterscotch Pancakes
+
+        <br><br>
+
+        Eat properly, take rest, drink warm water and don’t stress too much okay? 🌸
+
+      </div>
+
+      <div class="quote">
+        “Even on painful days, you still shine beautifully.” ✨
+      </div>
+
+      <div class="message-card">
+
+        Alsooo… 🌸
+
+        <br><br>
+
+        All the very best for your CMA Inter examination 📚💙
+
+        <br><br>
+
+        You’ll definitely do amazing.
+
+        <br><br>
+
+        This website may not remove your pain…  
+        but I hope it makes your heart feel a little lighter tonight ✨
+
+      </div>
+
+      <button onclick="extraMessage()">
+        Need one more cute message? 💌
+      </button>
+
+      <div id="extra" class="quote hidden">
+
+        Doraemon says:
+
+        <br><br>
+
+        “Rest today. Shine tomorrow.” 💙
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Made with care by juju Ma ✨
+    </div>
+
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    function showSurprise() {
+
+      document.getElementById("surprise")
+        .classList
+        .remove("hidden");
+
+      fallingItems();
+
+    }
+
+    function extraMessage() {
+
+      document.getElementById("extra")
+        .classList
+        .remove("hidden");
+
+      fallingItems();
+
+    }
+
+    function fallingItems() {
+
+      const emojis = ["💙", "✨", "🌸", "🥞", "🧇", "🤍"];
+
+      for (let i = 0; i < 35; i++) {
+
+        let item = document.createElement("div");
+
+        item.classList.add("fall");
+
+        item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.fontSize =
+          (Math.random() * 20 + 18) + "px";
+
+        item.style.animationDuration =
+          (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+          item.remove();
+        }, 6000);
+
+      }
+
+    }
+
+    function playMusic() {
+
+      const music = document.getElementById("bgMusic");
+
+      music.play();
+
+    }
+
+  </script>
+
+</body>
+
+</html>
